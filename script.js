@@ -82,8 +82,8 @@ document.querySelectorAll('.product-filter').forEach((button) => button.addEvent
 document.querySelector('.demo-next').addEventListener('click', () => {
   currentStory = document.querySelector('#story-input').value.trim();
   const error = document.querySelector('#story-error');
-  if (currentStory.length < 12) {
-    error.textContent = '再多告訴我們一點吧，至少輸入 12 個字。';
+  if (!currentStory) {
+    error.textContent = '請先輸入你們的故事。';
     return;
   }
   error.textContent = '';
