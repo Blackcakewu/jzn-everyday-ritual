@@ -122,6 +122,30 @@
               <button type="button" class="occasion" data-occasion="單純想念">單純想念</button>
             </div>
           </div>
+          <div class="preference-grid">
+            <label class="preference-field">送給誰？
+              <select id="recipient-input">
+                <option value="朋友">朋友</option>
+                <option value="家人長輩">家人／長輩</option>
+                <option value="伴侶">伴侶</option>
+                <option value="同事客戶">同事／客戶</option>
+              </select>
+            </label>
+            <label class="preference-field">預算範圍
+              <select id="budget-input">
+                <option value="600">NT$600 以內</option>
+                <option value="900" selected>NT$600–900</option>
+                <option value="1600">NT$900 以上</option>
+              </select>
+            </label>
+            <label class="preference-field">飲食需求
+              <select id="diet-input">
+                <option value="不限">不限</option>
+                <option value="奶蛋素">奶蛋素</option>
+                <option value="奶素">奶素</option>
+              </select>
+            </label>
+          </div>
           <button class="button button-primary demo-next" type="button">讓 AI 讀懂這份心意 <span>→</span></button>
           <p class="form-hint" id="story-error" aria-live="polite"></p>
         </div>
@@ -147,10 +171,12 @@
             <div><b>02</b><span><strong id="ritual-action">一起拆開「慢慢來」禮盒</strong><small>每吃一塊餅，輪流說一件想謝謝對方的事。</small></span></div>
             <div><b>03</b><span><strong>留下今天的一句話</strong><small id="ritual-message">「你做到了，而我很開心一路都在。」</small></span></div>
           </div>
-          <div class="recommendation-mini">
-            <div class="recommended-box"><img id="result-image" src="assets/product-exquisite.webp" alt="AI 推薦的舊振南餅盒"></div>
-            <div><small>AI 推薦舊振南餅盒</small><h3 id="result-title">巧饌禮盒</h3><p id="result-copy">鳳梨酥 × 太陽餅</p><strong id="result-price">NT$700</strong><a id="result-link" href="https://shop.jzn.com.tw/zh-hant/products/asap-exquisite-pastry-gift-box" target="_blank" rel="noopener">查看官方餅盒 →</a></div>
+          <div class="recommendation-heading">
+            <div><small>依照你的故事與條件</small><h3>挑一款最適合的餅盒</h3></div>
+            <p id="recommendation-reason">根據場合、對象與預算，為你整理三款選擇。</p>
           </div>
+          <div class="recommendation-options" id="recommendation-options" aria-label="推薦的三款舊振南餅盒"></div>
+          <p class="selection-hint">點選餅盒即可切換儀式內容；商品價格與庫存以官方商城為準。</p>
           <button class="button button-primary story-next" type="button">建立專屬故事頁 <span>→</span></button>
         </div>
 
@@ -158,8 +184,8 @@
           <button class="back-button" type="button">← 回到儀式腳本</button>
           <p class="question-label">04・QR DIGITAL MEMORY</p>
           <div class="memory-result">
-            <div class="qr-wrap"><div id="story-qr" role="img" aria-label="專屬故事頁 QR Code"></div><span>SCAN THE STORY</span></div>
-            <div><p class="memory-kicker" id="memory-occasion">完成挑戰的日子</p><h3 id="memory-title">這一次，換我替你打氣。</h3><p>把這張 QR 小卡放進禮盒。收到的人掃描後，就能看見你們的故事、專屬祝福與今天的儀式。</p><a class="text-link memory-preview" href="#memory">預覽專屬故事頁 →</a></div>
+            <div class="qr-wrap"><div id="story-qr" role="img" aria-label="專屬故事頁 QR Code"></div><span>掃描看見專屬故事</span></div>
+            <div><p class="memory-kicker" id="memory-occasion">完成挑戰的日子</p><h3 id="memory-title">這一次，換我替你打氣。</h3><p>把 QR 小卡下載或印出後放進禮盒。收禮者用手機相機掃描，就會看到你寫下的故事、祝福與專屬儀式。</p><ol class="qr-steps"><li>下載 QR 小卡</li><li>放進禮盒或傳給對方</li><li>掃描開啟專屬故事頁</li></ol><div class="memory-actions"><a class="button button-secondary memory-preview" href="#memory">預覽收禮者頁面</a><button class="button button-primary download-qr" type="button">下載 QR 小卡</button></div><p class="qr-status" id="qr-status" aria-live="polite"></p></div>
           </div>
           <button class="button button-primary restart-button" type="button">製作另一份心意 <span>↻</span></button>
         </div>
