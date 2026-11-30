@@ -130,7 +130,7 @@ document.querySelectorAll('.product-filter').forEach((button) => button.addEvent
 document.querySelector('.demo-next').addEventListener('click', () => {
   currentStory = document.querySelector('#story-input').value.trim();
   currentPreferences = {
-    recipient: document.querySelector('#recipient-input').value,
+    recipient: document.querySelector('#recipient-input').value.trim() || '重要的人',
     budget: Number(document.querySelector('#budget-input').value),
     diet: document.querySelector('#diet-input').value
   };
@@ -140,8 +140,18 @@ document.querySelector('.demo-next').addEventListener('click', () => {
     return;
   }
   error.textContent = '';
-  applyRecommendation();
-  showStep(2);
+  const button = document.querySelector('.demo-next');
+  const label = button.querySelector('.button-label');
+  try {
+    label.textContent = '正在讀懂這份心意…';
+    applyRecommendation();
+    showStep(2);
+  } catch (errorDetail) {
+    console.error('推薦流程發生錯誤：', errorDetail);
+    error.textContent = '剛剛沒有成功，請重新整理頁面後再試一次。';
+  } finally {
+    label.textContent = '讓 AI 讀懂這份心意';
+  }
 });
 
 document.querySelectorAll('.back-button').forEach((button) => button.addEventListener('click', () => {

@@ -8,8 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
-  <script src="assets/qrcode.min.js" defer></script>
+  <link rel="stylesheet" href="styles.css?v=20261130-2">
+  <script src="assets/qrcode.min.js?v=20261130-2" defer></script>
 </head>
 <body>
   <div class="grain" aria-hidden="true"></div>
@@ -113,8 +113,8 @@
           <p class="question-label">01・說說你們的故事</p>
           <label class="field-label" for="story-input">你們之間發生了什麼？</label>
           <textarea id="story-input" rows="5" placeholder="例如：我們是大學同學。她最近終於完成第一份大型提案，我想謝謝她一直以來也總是替我打氣。"></textarea>
-          <div class="occasion-group">
-            <span class="field-label">這次的場合</span>
+          <div class="occasion-group preference-section">
+            <span class="field-label"><b>01</b> 這次的場合</span>
             <div class="occasion-chips">
               <button type="button" class="occasion selected" data-occasion="完成挑戰">完成挑戰</button>
               <button type="button" class="occasion" data-occasion="久別重逢">久別重逢</button>
@@ -122,23 +122,18 @@
               <button type="button" class="occasion" data-occasion="單純想念">單純想念</button>
             </div>
           </div>
-          <div class="preference-grid">
-            <label class="preference-field">送給誰？
-              <select id="recipient-input">
-                <option value="朋友">朋友</option>
-                <option value="家人長輩">家人／長輩</option>
-                <option value="伴侶">伴侶</option>
-                <option value="同事客戶">同事／客戶</option>
-              </select>
+          <div class="preference-grid preference-section">
+            <label class="preference-field recipient-field"><span><b>02</b> 想送給誰？</span>
+              <input id="recipient-input" type="text" value="朋友" placeholder="自由填寫，例如：一起工作的學姊">
             </label>
-            <label class="preference-field">預算範圍
+            <label class="preference-field"><span><b>03</b> 預算範圍</span>
               <select id="budget-input">
                 <option value="600">NT$600 以內</option>
                 <option value="900" selected>NT$600–900</option>
                 <option value="1600">NT$900 以上</option>
               </select>
             </label>
-            <label class="preference-field">飲食需求
+            <label class="preference-field"><span><b>04</b> 飲食需求</span>
               <select id="diet-input">
                 <option value="不限">不限</option>
                 <option value="奶蛋素">奶蛋素</option>
@@ -146,7 +141,7 @@
               </select>
             </label>
           </div>
-          <button class="button button-primary demo-next" type="button">讓 AI 讀懂這份心意 <span>→</span></button>
+          <button class="button button-primary demo-next" type="button"><span class="button-label">讓 AI 讀懂這份心意</span><span aria-hidden="true">✦</span></button>
           <p class="form-hint" id="story-error" aria-live="polite"></p>
         </div>
 
@@ -303,6 +298,6 @@
     <p class="copyright">學生概念提案・非舊振南官方網站<br>品牌資料與影像來源：舊振南官方網站</p>
   </footer>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=20261130-2"></script>
 </body>
 </html>
