@@ -8,8 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261130-2">
-  <script src="assets/qrcode.min.js?v=20261130-2" defer></script>
+  <link rel="stylesheet" href="styles.css?v=20261214-1">
+  <script src="assets/qrcode.min.js?v=20261214-1" defer></script>
 </head>
 <body>
   <div class="grain" aria-hidden="true"></div>
@@ -21,7 +21,7 @@
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">選單</button>
     <nav id="site-nav" aria-label="主要導覽">
       <a href="#moments">挑選時刻</a>
-      <a href="#collection">日常漢餅</a>
+      <a href="products.html">餅盒選品</a>
       <a href="#story">品牌理念</a>
       <a class="nav-cta" href="#finder">體驗 Ritual AI</a>
     </nav>
@@ -35,7 +35,7 @@
         <p class="hero-lead">一口剛好的漢餅，一張只屬於你們的小卡。從今天發生的事出發，挑一份能說出心裡話的禮。</p>
         <div class="hero-actions">
           <a class="button button-primary" href="#finder">挑選你的今天 <span>→</span></a>
-          <a class="text-link" href="#collection">看看日常禮盒</a>
+          <a class="text-link" href="products.html">看看完整餅盒選品</a>
         </div>
         <div class="hero-notes" aria-label="商品特色">
           <span>始於 1890</span><span>手作漢餅</span><span>客製小卡</span>
@@ -141,6 +141,20 @@
               </select>
             </label>
           </div>
+          <div class="blessing-customizer preference-section">
+            <div>
+              <span class="field-label"><b>05</b> 想用什麼語氣？</span>
+              <div class="tone-chips" role="group" aria-label="祝福語氣">
+                <button type="button" class="tone selected" data-tone="溫柔">溫柔真心</button>
+                <button type="button" class="tone" data-tone="俏皮">俏皮可愛</button>
+                <button type="button" class="tone" data-tone="熱血">熱血打氣</button>
+                <button type="button" class="tone" data-tone="簡潔">簡潔有力</button>
+              </div>
+            </div>
+            <label class="preference-field"><span><b>06</b> 最想對他說的話</span>
+              <input id="wish-input" type="text" placeholder="選填，例如：謝謝你一直都在">
+            </label>
+          </div>
           <button class="button button-primary demo-next" type="button"><span class="button-label">讓 AI 讀懂這份心意</span><span aria-hidden="true">✦</span></button>
           <p class="form-hint" id="story-error" aria-live="polite"></p>
         </div>
@@ -170,6 +184,11 @@
             <div><small>依照你的故事與條件</small><h3>挑一款最適合的餅盒</h3></div>
             <p id="recommendation-reason">根據場合、對象與預算，為你整理三款選擇。</p>
           </div>
+          <div class="blessing-preview">
+            <span>專屬祝福預覽</span>
+            <blockquote id="blessing-preview-text">你做到了，而我很開心一路都在。</blockquote>
+            <small>會同步放進 QR 專屬故事頁</small>
+          </div>
           <div class="recommendation-options" id="recommendation-options" aria-label="推薦的三款舊振南餅盒"></div>
           <p class="selection-hint">點選餅盒即可切換儀式內容；商品價格與庫存以官方商城為準。</p>
           <button class="button button-primary story-next" type="button">建立專屬故事頁 <span>→</span></button>
@@ -198,61 +217,30 @@
       </div>
     </section>
 
-    <section class="collection section" id="collection">
+    <section class="collection section featured-collection" id="collection">
       <div class="section-heading reveal">
         <div>
-          <p class="eyebrow">OFFICIAL GIFT COLLECTION</p>
-          <h2>舊振南現售禮盒，<br>把心意選得更準。</h2>
+          <p class="eyebrow">CURATED GIFT BOXES</p>
+          <h2>先看三款人氣餅盒，<br>再慢慢挑一份心意。</h2>
         </div>
-        <p>依照送禮、喜事與新式點心整理官方商城現售品項。點選商品即可前往舊振南商城查看最新庫存與完整規格。</p>
+        <p>首頁只保留三款代表性選擇，避免資訊一次塞得太滿。想比較全部九款，可前往獨立的餅盒選品頁。</p>
       </div>
-
-      <div class="product-filters reveal" role="group" aria-label="禮盒分類">
-        <button class="product-filter active" type="button" data-filter="all">全部 9 款</button>
-        <button class="product-filter" type="button" data-filter="gift">伴手禮</button>
-        <button class="product-filter" type="button" data-filter="wedding">喜餅／漢餅</button>
-        <button class="product-filter" type="button" data-filter="new">聯名／新式點心</button>
-      </div>
-
       <div class="product-row">
         <a class="product-card reveal" data-category="gift" href="https://shop.jzn.com.tw/zh-hant/products/asap-exquisite-pastry-gift-box" target="_blank" rel="noopener">
           <div class="product-photo"><img src="assets/product-exquisite.webp" alt="舊振南巧饌禮盒" loading="lazy"><span>伴手禮</span></div>
-          <div class="product-info"><p>鳳梨酥 × 太陽餅</p><h3>巧饌禮盒</h3><div class="product-meta"><strong>NT$700</strong><span>奶蛋素</span></div><small>前往官方商城 →</small></div>
+          <div class="product-info"><p>鳳梨酥 × 太陽餅</p><h3>巧饌禮盒</h3><div class="product-meta"><strong>NT$700</strong><span>奶蛋素</span></div><small>直接查看官方商品</small></div>
         </a>
         <a class="product-card reveal" data-category="gift" href="https://shop.jzn.com.tw/zh-hant/products/four-seasons-pastry-gift-box" target="_blank" rel="noopener">
           <div class="product-photo"><img src="assets/product-seasons.webp" alt="舊振南四季糕禮盒" loading="lazy"><span>新品</span></div>
-          <div class="product-info"><p>杏仁糕・芝麻糕・綠豆糕・梅子糕</p><h3>四季糕禮盒</h3><div class="product-meta"><strong>NT$360</strong><span>奶素</span></div><small>前往官方商城 →</small></div>
-        </a>
-        <a class="product-card reveal" data-category="gift" href="https://shop.jzn.com.tw/zh-hant/products/sun-cake-gift-box-8-pcs-fleur-de-sel" target="_blank" rel="noopener">
-          <div class="product-photo"><img src="assets/product-suncake.webp" alt="舊振南鹽之花太陽餅八入禮盒" loading="lazy"><span>8 入</span></div>
-          <div class="product-info"><p>法國鹽之花太陽餅 8 入</p><h3>鹽之花太陽餅禮盒</h3><div class="product-meta"><strong>NT$520</strong><span>奶蛋素</span></div><small>前往官方商城 →</small></div>
-        </a>
-        <a class="product-card reveal" data-category="wedding" href="https://shop.jzn.com.tw/zh-hant/products/joy-gift-box" target="_blank" rel="noopener">
-          <div class="product-photo"><img src="assets/product-joy.webp" alt="舊振南喜悅禮盒" loading="lazy"><span>10 片</span></div>
-          <div class="product-info"><p>無麩質米餅乾 10 片</p><h3>喜悅禮盒</h3><div class="product-meta"><strong>NT$500</strong><span>喜餅系列</span></div><small>前往官方商城 →</small></div>
-        </a>
-        <a class="product-card reveal" data-category="wedding" href="https://shop.jzn.com.tw/zh-hant/products/new-deluxe-joy-wedding-gift-box" target="_blank" rel="noopener">
-          <div class="product-photo"><img src="assets/product-yuan.webp" alt="舊振南緣禮盒綜合款" loading="lazy"><span>綜合款</span></div>
-          <div class="product-info"><p>小漢餅 6 入・米餅乾 12 入・棗泥核桃糕</p><h3>緣禮盒</h3><div class="product-meta"><strong>NT$1,500</strong><span>喜餅系列</span></div><small>前往官方商城 →</small></div>
-        </a>
-        <a class="product-card reveal" data-category="wedding" href="https://shop.jzn.com.tw/zh-hant/products/new-double-hapiness-joy-wedding-gift-box" target="_blank" rel="noopener">
-          <div class="product-photo"><img src="assets/product-harmony.webp" alt="舊振南喜事好合禮盒" loading="lazy"><span>好合</span></div>
-          <div class="product-info"><p>八兩漢餅 2 入・棗泥核桃糕</p><h3>喜事好合禮盒</h3><div class="product-meta"><strong>NT$880</strong><span>喜事系列</span></div><small>前往官方商城 →</small></div>
-        </a>
-        <a class="product-card reveal" data-category="wedding" href="https://shop.jzn.com.tw/zh-hant/products/new-we-do-gift-box" target="_blank" rel="noopener">
-          <div class="product-photo"><img src="assets/product-complete.webp" alt="舊振南喜事圓滿禮盒" loading="lazy"><span>口味任選</span></div>
-          <div class="product-info"><p>十二兩漢餅 1 入</p><h3>喜事圓滿禮盒</h3><div class="product-meta"><strong>NT$520 起</strong><span>喜事系列</span></div><small>前往官方商城 →</small></div>
+          <div class="product-info"><p>杏仁糕・芝麻糕・綠豆糕・梅子糕</p><h3>四季糕禮盒</h3><div class="product-meta"><strong>NT$360</strong><span>奶素</span></div><small>直接查看官方商品</small></div>
         </a>
         <a class="product-card reveal" data-category="new" href="https://shop.jzn.com.tw/zh-hant/products/thsr-mini-pastry-collection" target="_blank" rel="noopener">
           <div class="product-photo"><img src="assets/product-thsr.webp" alt="舊振南與台灣高鐵聯名時光漢餅禮盒" loading="lazy"><span>高鐵聯名</span></div>
-          <div class="product-info"><p>鳳梨小漢餅 4 入・烏豆沙小漢餅 4 入</p><h3>時光漢餅 8 入禮盒</h3><div class="product-meta"><strong>NT$750</strong><span>附專屬提袋</span></div><small>前往官方商城 →</small></div>
-        </a>
-        <a class="product-card reveal" data-category="new" href="https://shop.jzn.com.tw/zh-hant/products/karasumi-cheese-pari-8-piece-gift-box" target="_blank" rel="noopener">
-          <div class="product-photo"><img src="assets/product-karasumi.webp" alt="舊振南烏魚子起司煎餅八入禮盒" loading="lazy"><span>8 入</span></div>
-          <div class="product-info"><p>烏魚子起司煎餅 8 入</p><h3>烏魚子起司煎餅禮盒</h3><div class="product-meta"><strong>NT$550</strong><span>鹹香新味</span></div><small>前往官方商城 →</small></div>
+          <div class="product-info"><p>鳳梨小漢餅 4 入・烏豆沙小漢餅 4 入</p><h3>時光漢餅 8 入禮盒</h3><div class="product-meta"><strong>NT$750</strong><span>附專屬提袋</span></div><small>直接查看官方商品</small></div>
         </a>
       </div>
-      <p class="product-source reveal">商品名稱、內容與價格整理自舊振南官方購物商城（資料更新：2026/10/29）。實際售價、庫存與活動依官方商城當下頁面為準。</p>
+      <div class="collection-actions reveal"><a class="button button-primary" href="products.html">查看全部九款餅盒</a><span>依伴手禮、喜餅與新式點心分類比較</span></div>
+      <p class="product-source reveal">商品名稱、內容與價格整理自舊振南官方購物商城。實際售價、庫存與活動依官方商城當下頁面為準。</p>
     </section>
 
     <section class="story section" id="story">
@@ -298,6 +286,6 @@
     <p class="copyright">學生概念提案・非舊振南官方網站<br>品牌資料與影像來源：舊振南官方網站</p>
   </footer>
 
-  <script src="script.js?v=20261130-2"></script>
+  <script src="script.js?v=20261214-1"></script>
 </body>
 </html>

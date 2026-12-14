@@ -46,7 +46,7 @@ const recommendations = {
 let selectedOccasion = '完成挑戰';
 let currentStory = '';
 let selectedProductKey = 'thsr';
-let currentPreferences = { recipient: '朋友', budget: 900, diet: '不限' };
+let currentPreferences = { recipient: '朋友', budget: 900, diet: '不限', tone: '溫柔', wish: '' };
 const stepNumber = document.querySelector('#step-number');
 const steps = document.querySelectorAll('.finder-step');
 const flowSteps = document.querySelectorAll('.demo-flow span');
@@ -65,8 +65,36 @@ document.querySelectorAll('.occasion').forEach((button) => {
   });
 });
 
+document.querySelectorAll('.tone').forEach((button) => {
+  button.addEventListener('click', () => {
+    document.querySelectorAll('.tone').forEach((item) => item.classList.remove('selected'));
+    button.classList.add('selected');
+  });
+});
+
+function buildBlessing(pick) {
+  const wish = currentPreferences.wish.trim();
+  if (!wish) {
+    const endings = {
+      溫柔: pick.message,
+      俏皮: `${pick.message.replace('。', '')}，今天就用一塊餅認真慶祝！`,
+      熱血: `${pick.message.replace('。', '')}，接下來的每一步也一起衝。`,
+      簡潔: `${pick.message.replace('。', '')}。這份心意，只送給你。`
+    };
+    return endings[currentPreferences.tone] || pick.message;
+  }
+  const endings = {
+    溫柔: `${wish}。日子很普通，但有你就值得好好記住。`,
+    俏皮: `${wish}！今天不只要說，還要配一塊餅才算數。`,
+    熱血: `${wish}！你走的每一步都算數，下一站也一起衝。`,
+    簡潔: `${wish}。這份心意，送給最值得的你。`
+  };
+  return endings[currentPreferences.tone] || endings.溫柔;
+}
+
 function applyRecommendation() {
   const pick = recommendations[selectedOccasion];
+  const blessing = buildBlessing(pick);
   document.querySelector('#value-title').textContent = pick.value;
   document.querySelector('#value-copy').textContent = pick.detail;
   document.querySelector('#value-tags').innerHTML = pick.tags.map((tag) => `<span>${tag}</span>`).join('');
@@ -85,12 +113,13 @@ function applyRecommendation() {
   document.querySelector('#recommendation-reason').textContent = `為${currentPreferences.recipient}挑選，優先符合 ${currentPreferences.diet}、預算 NT$${currentPreferences.budget.toLocaleString()} 內的選擇。`;
   renderRecommendationOptions(productKeys);
   updateSelectedProduct();
-  document.querySelector('#ritual-message').textContent = `「${pick.message}」`;
+  document.querySelector('#blessing-preview-text').textContent = blessing;
+  document.querySelector('#ritual-message').textContent = `「${blessing}」`;
   document.querySelector('#memory-occasion').textContent = `${selectedOccasion}的日子`;
-  document.querySelector('#memory-title').textContent = pick.message;
-  document.querySelector('#memory-page-title').textContent = pick.message;
+  document.querySelector('#memory-title').textContent = blessing;
+  document.querySelector('#memory-page-title').textContent = blessing;
   document.querySelector('#memory-page-story').textContent = currentStory;
-  document.querySelector('#memory-page-message').textContent = `「${pick.message}」`;
+  document.querySelector('#memory-page-message').textContent = `「${blessing}」`;
 }
 
 function renderRecommendationOptions(productKeys) {
@@ -132,7 +161,9 @@ document.querySelector('.demo-next').addEventListener('click', () => {
   currentPreferences = {
     recipient: document.querySelector('#recipient-input').value.trim() || '重要的人',
     budget: Number(document.querySelector('#budget-input').value),
-    diet: document.querySelector('#diet-input').value
+    diet: document.querySelector('#diet-input').value,
+    tone: document.querySelector('.tone.selected')?.dataset.tone || '溫柔',
+    wish: document.querySelector('#wish-input').value.trim()
   };
   const error = document.querySelector('#story-error');
   if (!currentStory) {
