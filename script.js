@@ -95,22 +95,22 @@ function buildBlessing(pick) {
 function applyRecommendation() {
   const pick = recommendations[selectedOccasion];
   const blessing = buildBlessing(pick);
+  const dietNeed = currentPreferences.diet.trim() || '不限';
+  const matchesDiet = (product) => dietNeed === '不限' || dietNeed.includes(product.diet) || product.diet.includes(dietNeed);
   document.querySelector('#value-title').textContent = pick.value;
   document.querySelector('#value-copy').textContent = pick.detail;
   document.querySelector('#value-tags').innerHTML = pick.tags.map((tag) => `<span>${tag}</span>`).join('');
   const matching = pick.products.filter((key) => {
     const product = products[key];
-    const dietMatches = currentPreferences.diet === '不限' || product.diet === currentPreferences.diet;
-    return dietMatches && product.price <= currentPreferences.budget;
+    return matchesDiet(product) && product.price <= currentPreferences.budget;
   });
   const profileMatches = Object.keys(products).filter((key) => {
     const product = products[key];
-    const dietMatches = currentPreferences.diet === '不限' || product.diet === currentPreferences.diet;
-    return dietMatches && product.price <= currentPreferences.budget;
+    return matchesDiet(product) && product.price <= currentPreferences.budget;
   }).sort((a, b) => products[b].price - products[a].price);
   const productKeys = [...new Set([...matching, ...profileMatches, ...pick.products])].slice(0, 3);
   selectedProductKey = productKeys[0];
-  document.querySelector('#recommendation-reason').textContent = `為${currentPreferences.recipient}挑選，優先符合 ${currentPreferences.diet}、預算 NT$${currentPreferences.budget.toLocaleString()} 內的選擇。`;
+  document.querySelector('#recommendation-reason').textContent = `為${currentPreferences.recipient}挑選，參考飲食需求「${dietNeed}」與 NT$${currentPreferences.budget.toLocaleString()} 內的預算。`;
   renderRecommendationOptions(productKeys);
   updateSelectedProduct();
   document.querySelector('#blessing-preview-text').textContent = blessing;
@@ -161,7 +161,7 @@ document.querySelector('.demo-next').addEventListener('click', () => {
   currentPreferences = {
     recipient: document.querySelector('#recipient-input').value.trim() || '重要的人',
     budget: Number(document.querySelector('#budget-input').value),
-    diet: document.querySelector('#diet-input').value,
+    diet: document.querySelector('#diet-input').value.trim() || '不限',
     tone: document.querySelector('.tone.selected')?.dataset.tone || '溫柔',
     wish: document.querySelector('#wish-input').value.trim()
   };
