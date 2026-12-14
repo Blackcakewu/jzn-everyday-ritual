@@ -126,20 +126,20 @@ function renderRecommendationOptions(productKeys) {
   const container = document.querySelector('#recommendation-options');
   container.innerHTML = productKeys.map((key) => {
     const product = products[key];
-    return `<article class="recommendation-option${key === selectedProductKey ? ' selected' : ''}" data-product="${key}" role="button" tabindex="0" aria-pressed="${key === selectedProductKey}"><img src="${product.image}" alt="舊振南${product.title}"><div><h4>${product.title}</h4><p>${product.copy}<br>${product.diet}</p><strong>${product.priceLabel}</strong><a href="${product.url}" target="_blank" rel="noopener">查看官方商品</a></div></article>`;
+    return `<article class="recommendation-option${key === selectedProductKey ? ' selected' : ''}" data-product="${key}"><button class="recommendation-select" type="button" aria-pressed="${key === selectedProductKey}"><img src="${product.image}" alt="舊振南${product.title}"><span class="recommendation-copy"><span class="product-name">${product.title}</span><span class="product-detail">${product.copy}<br>${product.diet}</span><strong>${product.priceLabel}</strong><span class="select-label">選擇這款餅盒</span></span></button><a class="official-product-link" href="${product.url}" target="_blank" rel="noopener noreferrer" aria-label="前往舊振南官方商城查看${product.title}">前往舊振南官方商品頁</a></article>`;
   }).join('');
   container.querySelectorAll('.recommendation-option').forEach((option) => {
+    const selectButton = option.querySelector('.recommendation-select');
     const select = () => {
       selectedProductKey = option.dataset.product;
       container.querySelectorAll('.recommendation-option').forEach((item) => {
         const isSelected = item === option;
         item.classList.toggle('selected', isSelected);
-        item.setAttribute('aria-pressed', String(isSelected));
+        item.querySelector('.recommendation-select').setAttribute('aria-pressed', String(isSelected));
       });
       updateSelectedProduct();
     };
-    option.addEventListener('click', (event) => { if (!event.target.closest('a')) select(); });
-    option.addEventListener('keydown', (event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); select(); } });
+    selectButton.addEventListener('click', select);
   });
 }
 
